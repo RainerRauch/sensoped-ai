@@ -6,10 +6,10 @@ export function guessVideoView(name) {
     .replace(/ö/g, "oe")
     .replace(/ü/g, "ue")
     .normalize("NFKD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
-  const tokens = new Set(normalized.split(/\\s+/).filter(Boolean));
+  const tokens = new Set(normalized.split(/\s+/).filter(Boolean));
   const has = (...words) => words.some(word => tokens.has(word));
   const frontal = has("frontal", "front", "vorne", "anterior");
   const rear = has("hinteransicht", "hinten", "rear", "posterior", "back", "rueck", "rueckansicht") || normalized.includes("von hinten") || normalized.includes("back view");
