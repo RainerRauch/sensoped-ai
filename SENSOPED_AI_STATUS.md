@@ -142,3 +142,14 @@ Stand: 24. November 2026
 - Vercel-Preview für den neuen Commit konnte nicht erstellt werden: API meldet `api-deployments-free-per-day` (über 100 Deployments/24 Stunden; retry nach 1 Tag). Keine weiteren Deployments/Projekte angelegt und keine Einstellungen geändert. GitHub-Artefakt bleibt der verifizierte Testbuild.
 - Vergleich mit Main: Branch bleibt divergent, `389 ahead / 12 behind`; Main `9f1001ad` nicht verändert. Kein Merge, Production oder bestehende Domain geändert.
 - Grenzen: kein interaktiver Browser-Ende-zu-Ende-Test dieser neuen Änderung. Keine echten Patientendaten verwenden; Prototyp nicht klinisch validiert.
+
+
+## Verifizierungsupdate 29.11.2026, 05:21 CET – Bericht-Ausgabe abgesichert
+- Ein direkter Druck-/PDF-Ausgang im Modul „Berichte“/„Gang-Analyse“ konnte die sonst vorhandene fachliche Freigabe umgehen. Der Button führt jetzt vor dem Drucken zur erforderlichen Freigabe: Patientenansicht oder Arztbericht; erst nach Freigabe wird `window.print()` aufgerufen.
+- App-Commit: `13feebfcf2caffe9094dae2a3bfc94c3c57218ae`; Regression-Commit: `6bd517ad52f6a01d8d846804ccc230c81be1292e`.
+- Sechs source-level checks für die Änderung (direkter Print-Ausgang entfernt, Patient/Arzt-Freigabe-Weiterleitung, Regression-Assertion und bestehender Verify-Workflow) wurden in dieser Prüfung erfolgreich bestätigt.
+- Das vorhandene `.github/workflows/verify-dev.yml` führt auf Push im Entwicklungsbranch Installieren, Vite-Build, Worker-Syntax-/Route-/URL-Prüfungen, Prototype-Smoke-Checks und Artefakt-Upload aus. Ein zusätzlicher redundanter Workflow wurde nach Prüfung entfernt.
+- Ein vollständiger lokaler Build/Testlauf konnte diesmal nicht ausgeführt werden: DNS-Auflösung für `github.com` scheitert in der aktuellen Umgebung. Der GitHub-Verify-dev-Lauf für den neuesten HEAD ist über die verfügbaren Schnittstellen nicht bestätigt; daher kein Build-Erfolg behauptet.
+- Vercel-Statuschecks melden weiterhin `build-rate-limit`; keine neue Preview für den aktuellen HEAD bestätigt.
+- Backup-Branch `backup/2026-11-29-report-print-gate-f7c3e028` wurde erstellt und mit dem vorherigen HEAD verglichen (identisch). Der Statusdokumentations-Commit wird anschließend separat gesichert.
+- Main bleibt bei `9f1001adac6ac17e319479ae8dc55f4abdeae024`; keine Zusammenführung, Production oder bestehende Domain verändert.
