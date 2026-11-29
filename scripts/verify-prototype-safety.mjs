@@ -199,4 +199,5 @@ assert.equal(guessVideoView("gang-obliqueview-demo.mp4"), "Gang schräg");
 assert.equal(guessVideoView("gang-frontalansicht-hinteransicht-demo.mp4"), "");
 assert.equal(guessVideoView("gang-seitenansicht-schraegansicht-demo.mp4"), "");
 assert.equal(guessVideoView("gang-10m-clip.mp4"), "");
+assert.equal(source.includes("<option>Statik – dorsal</option>"), true); importChecks.push("dorsal static view is selectable");
 console.log("Compound perspective label checks passed: 15");
