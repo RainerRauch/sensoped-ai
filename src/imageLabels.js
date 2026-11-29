@@ -18,7 +18,7 @@ const lateralTokens = ["seite", "seitlich", "side", "lateral", "profil", "profil
 const dorsalTokens = ["dorsal", "oben", "top", "instep"];
 const bottomTokens = ["sole", "plantar", "abdruck", "unten", "bottom", "footprint"];
 const forefootTokens = ["vorfu", "toe", "zeh", "forefoot"];
-const rearfootTokens = ["rueck", "heel", "calcane", "rearfoot"];
+const rearfootTokens = ["rueck", "heel", "calcane", "rearfoot", "rear", "posterior", "back"];
 
 export function guessImageView(name) {
   const tokens = tokensOf(name);
