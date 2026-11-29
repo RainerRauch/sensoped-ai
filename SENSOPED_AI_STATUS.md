@@ -153,3 +153,14 @@ Stand: 24. November 2026
 - Vercel-Statuschecks melden weiterhin `build-rate-limit`; keine neue Preview für den aktuellen HEAD bestätigt.
 - Backup-Branch `backup/2026-11-29-report-print-gate-f7c3e028` wurde erstellt und mit dem vorherigen HEAD verglichen (identisch). Der Statusdokumentations-Commit wird anschließend separat gesichert.
 - Main bleibt bei `9f1001adac6ac17e319479ae8dc55f4abdeae024`; keine Zusammenführung, Production oder bestehende Domain verändert.
+
+
+## Verifizierungsupdate 29.11.2026, 06:23 CET – KI-Auswertung vor veralteten Antworten geschützt
+- In `runAIInterpretation()` wird die Anfrage jetzt mit Request-ID und AbortController an den aktuellen Untersuchungsstand gebunden. Wechsel/Änderungen am Untersuchungskontext invalidieren und abbrechen die laufende Anfrage; verspätete Antworten und Fehler dürfen nicht in den neuen Datensatz geschrieben werden.
+- App-Commit: `7d29426d3b8f67b0bef3dd7f1a401a3f69586be6`; line-break correction: `840339ff2e1404e99e7dee922e62355504ceb798`.
+- Regressionchecks im Verify-Skript ergänzen Request-ID/AbortController, stale-response guard und korrektes Escape für die patientenfreundliche Notiz. Test-Skript-Commit: `6cff596f4cac033d2a65119903fc5febd4364dce`.
+- Zwei isolierte Mock-Tests (veraltete Anfrage abbrechen/keine alte Antwort schreiben; aktuelle Antwort und line-break Ausgabe) bestanden. Kein vollständiger Repository-Testlauf.
+- Vercel Preview READY für App-Commit `7d29426d3b8f67b0bef3dd7f1a401a3f69586be6`; Link: `https://sensoped-ai-ms7j-b4tzpoohu-rainerrauch.vercel.app`. Preview ist nicht der aktuelle HEAD: der Line-break correction commit `840339` und Test-/Dokumentationscommits sind noch nicht veröffentlicht.
+- Deployment-Status für `840339`/`6cff596` meldet weiterhin `build-rate-limit`; keine weiteren Deployments versucht. DNS in dieser Umgebung blockiert einen unabhängigen Browser-/HTTP-Aufruf.
+- Backup-Branch `backup/2026-11-29-ai-stale-response-current` wurde auf `6cff596` gesetzt.
+- Main bleibt `9f1001ad`; kein Merge, Production oder bestehende Domain verändert.
