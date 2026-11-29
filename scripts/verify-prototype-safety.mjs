@@ -98,6 +98,7 @@ checks.push(["worker health check reports timeout clearly",healthTestSource.incl
 checks.push(["health endpoint uses shared URL normalizer",healthTestSource.includes("resolveWorkerUrl(aiEndpoint,\'health\')")]);
 checks.push(["interpret endpoint uses shared URL normalizer",source.includes("resolveWorkerUrl(aiEndpoint,\'interpret\')")]);
 checks.push(["patient report export requires explicit review", source.includes("async function exportReport(){if(reportMode==='patient'&&!patientViewApproved){setMsg('Bitte zuerst die Patientenansicht fachlich prüfen und freigeben.');return;}")]);
+checks.push(["report export cancels when exam changes during async image preparation", source.includes("const exportRevision=aiRequestId.current;try{const imageData=await Promise.all") && source.includes("if(exportRevision!==aiRequestId.current){setMsg('Berichtserstellung abgebrochen: Untersuchung oder Medien wurden während der Verarbeitung geändert.');return;}")]);
 checks.push(["report step links to patient view when approval is missing", source.includes("Fachliche Prüfung erforderlich")&&source.includes("onClick={()=>setPage(\'Patientenansicht\')}")]);
 
 checks.push(["patient view contains a data-only documentation overview", source.includes('className="patientProgress"') && source.includes("Dokumentationsübersicht") && source.includes("Diese Übersicht zeigt nur, ob Angaben vorhanden sind") && source.includes("Angaben vorhanden") && source.includes("Noch nicht dokumentiert")]);
