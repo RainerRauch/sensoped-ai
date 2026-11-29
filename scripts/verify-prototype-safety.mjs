@@ -107,7 +107,7 @@ checks.push(["documentation overview responsive styles exist", styleSource.inclu
 checks.push(["documentation overview uses shared media-aware helper", source.includes("hasPatientProgressData(item.label,data,imageFiles,videoFiles)") && source.includes("import { hasPatientProgressData } from './patientProgress.js';")]);
 
 checks.push(["patient view includes plain-language guide cards", source.includes('className="patientGuide"') && source.includes("Was wird bei den einzelnen Bereichen betrachtet?") && source.includes("Die App misst oder diagnostiziert den Gang nicht automatisch.") && source.includes("KI-Hinweise sind in diesem Prototyp nur unterstützend und keine validierte Diagnose.")]);
-checks.push(["patient guide cards have responsive styles", styleSource.includes(".patientGuideGrid") && styleSource.includes("@media(max-width:650px){.patientGuideGrid")]);
+checks.push(["patient guide cards have responsive styles", styleSource.includes(".patientGuideGrid") && styleSource.includes("@media(max-width:650px){.patientGuide{padding:14px}.patientGuideGrid{grid-template-columns:1fr")]);
 const failures = [];
 for (const [name, pattern] of checks) {
   const passed = typeof pattern === "boolean" ? pattern : pattern.test(source);
