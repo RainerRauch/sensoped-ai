@@ -108,6 +108,11 @@ checks.push(["documentation overview uses shared media-aware helper", source.inc
 
 checks.push(["patient view includes plain-language guide cards", source.includes('className="patientGuide"') && source.includes("Was wird bei den einzelnen Bereichen betrachtet?") && source.includes("Die App misst oder diagnostiziert den Gang nicht automatisch.") && source.includes("KI-Hinweise sind in diesem Prototyp nur unterstützend und keine validierte Diagnose.")]);
 checks.push(["patient guide cards have responsive styles", styleSource.includes(".patientGuideGrid") && styleSource.includes("@media(max-width:650px){.patientGuide{padding:14px}.patientGuideGrid{grid-template-columns:1fr")]);
+checks.push(["doctor report export requires explicit review", source.includes("if(reportMode==='doctor'&&!doctorReportApproved){setMsg('Bitte zuerst den Arztbericht fachlich prüfen und freigeben.');return;}")]);
+checks.push(["doctor report approval checkbox is present and controlled", source.includes('className="reportApprovalLabel"') && source.includes("checked={doctorReportApproved}") && source.includes("onChange={e=>setDoctorReportApproved(e.target.checked)}")]);
+checks.push(["report export button is disabled until mode-specific review", source.includes("disabled={reportMode==='patient'?!patientViewApproved:!doctorReportApproved}")]);
+checks.push(["doctor approval resets when clinical data or media change", source.includes("setDoctorReportApproved(false);setAiBusy(false);") && source.includes("[current,data,imageFiles,videoFiles,mediaUseConfirmed])")]);
+checks.push(["report approval controls wrap on narrow screens", styleSource.includes(".stepactions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:24px}") && styleSource.includes(".reportApprovalLabel{")]);
 const failures = [];
 for (const [name, pattern] of checks) {
   const passed = typeof pattern === "boolean" ? pattern : pattern.test(source);
