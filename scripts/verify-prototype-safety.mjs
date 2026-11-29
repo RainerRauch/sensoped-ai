@@ -235,4 +235,4 @@ assert.equal(guessSide("foot-rechts-demo.jpg"), "Rechts");
 assert.equal(guessSide("foot-left-demo.jpg"), "Links");
 assert.equal(guessSide("foot-right-left-demo.jpg"), "");
 assert.equal(guessSide("bright-foot-demo.jpg"), "");
-console.log("Image filename classification checks passed: 17");
+console.log("Image filename classification checks passed: 21");
