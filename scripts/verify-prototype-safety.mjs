@@ -115,6 +115,11 @@ checks.push(["report-module print action routes to approval before printing", so
 checks.push(["doctor approval resets when clinical data or media change", source.includes("setDoctorReportApproved(false);setAiBusy(false);") && source.includes("[current,data,imageFiles,videoFiles,mediaUseConfirmed])")]);
 checks.push(["report approval controls wrap on narrow screens", styleSource.includes(".stepactions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:24px}") && styleSource.includes(".reportApprovalLabel{")]);
 checks.push(["video removal reindexes perspective and notes", source.includes("Object.keys(nd).filter(k=>/^videoFile(View|Note)\\d+$/.test(k))") && source.includes("const prefix=k.replace(/\\d+$/,\"\");nd[prefix+(n-1)]=nd[k];delete nd[k];")]);
+const aiInterpretationStart=source.indexOf("async function runAIInterpretation(){");
+const aiInterpretationEnd=source.indexOf("function draftSummary()",aiInterpretationStart);
+const aiInterpretationSource=source.slice(aiInterpretationStart,aiInterpretationEnd);
+checks.push(["AI interpretation stores request ID and abort controller",aiInterpretationStart>=0&&aiInterpretationEnd>aiInterpretationStart&&aiInterpretationSource.includes("const requestId=++aiRequestId.current;")&&aiInterpretationSource.includes("aiAbortController.current=controller;")]);
+checks.push(["AI interpretation ignores stale responses and stale errors",aiInterpretationSource.includes("if(requestId!==aiRequestId.current)return;")&&aiInterpretationSource.includes("if(requestId===aiRequestId.current)setMsg(")&&aiInterpretationSource.includes("if(requestId===aiRequestId.current){")]);
 const failures = [];
 for (const [name, pattern] of checks) {
   const passed = typeof pattern === "boolean" ? pattern : pattern.test(source);
