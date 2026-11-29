@@ -94,3 +94,14 @@ button{white-space:normal;overflow-wrap:anywhere}
 .patientProgressItem.documented{background:#eaf5f3}
 .patientProgressItem.documented .patientProgressIndicator{background:#167b78}
 @media(max-width:650px){.patientProgress{padding:14px}.patientProgressGrid{grid-template-columns:1fr}}
+
+/* Patient-friendly explanatory cards in the report view */
+.patientGuide{margin:18px 0;padding:18px;background:#fff;border:1px solid #dce8e8;border-radius:16px;break-inside:avoid}
+.patientGuide h3{margin:0 0 12px;color:#174d56;font:700 17px Manrope}
+.patientGuideGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.patientGuideGrid article{min-width:0;padding:14px;border-radius:12px;background:#f3f7f7;line-height:1.55}
+.patientGuideGrid article>svg{color:#167b78;width:24px;height:24px}
+.patientGuideGrid h4{margin:8px 0;color:#174d56;font:700 14px Manrope}
+.patientGuideGrid p{margin:0;font-size:13px;color:#405b60}
+@media(max-width:650px){.patientGuide{padding:14px}.patientGuideGrid{grid-template-columns:1fr}}
+@media print{.patientGuide{border:1px solid #ddd}.patientGuideGrid article{background:#fff;border:1px solid #ddd}}
