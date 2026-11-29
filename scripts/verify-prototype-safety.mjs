@@ -18,7 +18,7 @@ const checks = [
   ["image file pickers restrict accepted formats", source.split('accept="image/png,image/jpeg,image/webp"').length-1===2],
   ["individual video limit", /file\.size>100\*1024\*1024/],
   ["media gate still present", /disabled=\{!mediaUseConfirmed\}/],
-  ["patient approval resets on edits", source.includes("setPatientViewApproved(false);setAiBusy(false);},[current,data,imageFiles,videoFiles,mediaUseConfirmed])")],
+  ["both report approvals reset on edits", source.includes("setPatientViewApproved(false);setDoctorReportApproved(false);setAiBusy(false);},[current,data,imageFiles,videoFiles,mediaUseConfirmed])")],
   ["report values HTML-escaped", /String\(value\)\.replace\(/],
   ["media not persisted in session draft", /imageFiles:\[\],videoFiles:\[\]/],
   ["report export reads images asynchronously", /async function exportReport\(\)[\s\S]*?const imageData=await Promise\.all\(imageFiles\.map/],
