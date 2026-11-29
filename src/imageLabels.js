@@ -13,12 +13,12 @@ const tokensOf = value => new Set(normalize(value).split(/\s+/).filter(Boolean))
 const contains = (tokens, words) => words.some(word => tokens.has(word));
 const staticTokens = ["statik", "stand", "standaufnahme", "standbild", "belast", "alignment", "achsen", "standing", "posture", "postural", "static"];
 const frontalTokens = ["frontal", "front", "vorne", "anterior", "frontalansicht", "frontansicht", "frontview"];
-const rearTokens = ["hinten", "rear", "posterior", "back", "rueck", "rueckansicht", "rearview", "backview"];
+const rearTokens = ["hinten", "hinteransicht", "hinterfuss", "hinterfoot", "rear", "posterior", "back", "rueck", "rueckfuss", "rueckfoot", "rueckansicht", "rearview", "backview"];
 const lateralTokens = ["seite", "seitlich", "side", "lateral", "profil", "profile", "sagittal", "seitenansicht", "seitenprofil", "profilansicht", "profilaufnahme", "sideview", "lateralview", "sagittalansicht"];
 const dorsalTokens = ["dorsal", "oben", "top", "instep"];
 const bottomTokens = ["sole", "plantar", "abdruck", "unten", "bottom", "footprint"];
-const forefootTokens = ["vorfu", "toe", "zeh", "forefoot"];
-const rearfootTokens = ["rueck", "heel", "calcane", "rearfoot", "rear", "posterior", "back"];
+const forefootTokens = ["vorfu", "vorfuss", "toe", "toes", "zeh", "zehen", "forefoot"];
+const rearfootTokens = ["rueck", "rueckfuss", "rueckfoot", "hinterfuss", "hinterfoot", "heel", "calcane", "calcaneus", "rearfoot", "rear", "posterior", "back"];
 
 export function guessImageView(name) {
   const tokens = tokensOf(name);
