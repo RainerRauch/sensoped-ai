@@ -123,6 +123,8 @@ const aiInterpretationSource=source.slice(aiInterpretationStart,aiInterpretation
 checks.push(["AI interpretation stores request ID and abort controller",aiInterpretationStart>=0&&aiInterpretationEnd>aiInterpretationStart&&aiInterpretationSource.includes("const requestId=++aiRequestId.current;")&&aiInterpretationSource.includes("aiAbortController.current=controller;")]);
 checks.push(["AI interpretation ignores stale responses and stale errors",aiInterpretationSource.includes("if(requestId!==aiRequestId.current)return;")&&aiInterpretationSource.includes("if(requestId===aiRequestId.current)setMsg(")&&aiInterpretationSource.includes("if(requestId===aiRequestId.current){")]);
 checks.push(["AI interpretation note uses single-escaped line breaks",aiInterpretationSource.includes("update('assessment','KI-Interpretationsentwurf (fachlich zu prüfen)\\n\\n'+result.interpretation+'\\n\\nHinweis:")&&!aiInterpretationSource.includes("\\\\n")]);
+checks.push(["image label helper is imported into App", source.includes("import { guessImageView, guessSide } from './imageLabels.js';")]);
+checks.push(["inline image label helpers are removed", !source.includes("function guessImageView(name)") && !source.includes("function guessSide(name)")]);
 const failures = [];
 for (const [name, pattern] of checks) {
   const passed = typeof pattern === "boolean" ? pattern : pattern.test(source);
