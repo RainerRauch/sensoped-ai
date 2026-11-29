@@ -120,6 +120,7 @@ const aiInterpretationEnd=source.indexOf("function draftSummary()",aiInterpretat
 const aiInterpretationSource=source.slice(aiInterpretationStart,aiInterpretationEnd);
 checks.push(["AI interpretation stores request ID and abort controller",aiInterpretationStart>=0&&aiInterpretationEnd>aiInterpretationStart&&aiInterpretationSource.includes("const requestId=++aiRequestId.current;")&&aiInterpretationSource.includes("aiAbortController.current=controller;")]);
 checks.push(["AI interpretation ignores stale responses and stale errors",aiInterpretationSource.includes("if(requestId!==aiRequestId.current)return;")&&aiInterpretationSource.includes("if(requestId===aiRequestId.current)setMsg(")&&aiInterpretationSource.includes("if(requestId===aiRequestId.current){")]);
+checks.push(["AI interpretation note uses single-escaped line breaks",aiInterpretationSource.includes("update('assessment','KI-Interpretationsentwurf (fachlich zu prüfen)\\n\\n'+result.interpretation+'\\n\\nHinweis:")&&!aiInterpretationSource.includes("\\\\n")]);
 const failures = [];
 for (const [name, pattern] of checks) {
   const passed = typeof pattern === "boolean" ? pattern : pattern.test(source);
